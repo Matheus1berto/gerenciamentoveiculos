@@ -1,0 +1,29 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+veiculos-api,br.com.tinnova.veiculosapi.domain.enums,Role,0,24,0,0,0,3,0,1,0,1
+veiculos-api,br.com.tinnova.veiculosapi.config,JpaConfig,0,3,0,0,0,1,0,1,0,1
+veiculos-api,br.com.tinnova.veiculosapi.config,RestAccessDeniedHandler,26,6,0,0,9,1,1,1,1,1
+veiculos-api,br.com.tinnova.veiculosapi.config,ExchangeRateProperties,6,11,0,0,2,2,2,3,2,3
+veiculos-api,br.com.tinnova.veiculosapi.config,RedisConfig,0,24,0,0,0,7,0,2,0,2
+veiculos-api,br.com.tinnova.veiculosapi.config,JwtProperties,0,17,0,0,0,4,0,5,0,5
+veiculos-api,br.com.tinnova.veiculosapi.config,RestAuthenticationEntryPoint,0,32,0,0,0,10,0,2,0,2
+veiculos-api,br.com.tinnova.veiculosapi.config,OpenApiConfig,0,40,0,0,0,13,0,2,0,2
+veiculos-api,br.com.tinnova.veiculosapi.config,WebClientConfig,0,6,0,0,0,2,0,2,0,2
+veiculos-api,br.com.tinnova.veiculosapi.config,SecurityConfig,0,258,0,0,0,39,0,6,0,6
+veiculos-api,br.com.tinnova.veiculosapi.exception,CotacaoIndisponivelException,0,4,0,0,0,2,0,1,0,1
+veiculos-api,br.com.tinnova.veiculosapi.exception,GlobalExceptionHandler,31,120,0,0,9,28,2,8,2,8
+veiculos-api,br.com.tinnova.veiculosapi.exception,PlacaDuplicadaException,0,5,0,0,0,2,0,1,0,1
+veiculos-api,br.com.tinnova.veiculosapi.exception,VeiculoNotFoundException,0,5,0,0,0,2,0,1,0,1
+veiculos-api,br.com.tinnova.veiculosapi.domain.repository,VeiculoSpecification,0,114,2,18,0,20,2,19,0,11
+veiculos-api,br.com.tinnova.veiculosapi.service,CotacaoService,0,99,0,6,0,20,0,8,0,5
+veiculos-api,br.com.tinnova.veiculosapi.service,AuthService,0,45,0,0,0,6,0,2,0,2
+veiculos-api,br.com.tinnova.veiculosapi.service,VeiculoService,73,279,5,17,13,57,8,20,3,14
+veiculos-api,br.com.tinnova.veiculosapi.service.exchange,AwesomeApiProvider.new ParameterizedTypeReference() {...},0,6,0,0,0,1,0,1,0,1
+veiculos-api,br.com.tinnova.veiculosapi.service.exchange,AwesomeApiProvider,13,70,1,3,4,15,2,4,1,3
+veiculos-api,br.com.tinnova.veiculosapi.service.exchange,FrankfurterProvider.new ParameterizedTypeReference() {...},0,6,0,0,0,1,0,1,0,1
+veiculos-api,br.com.tinnova.veiculosapi.service.exchange,FrankfurterProvider,29,68,2,4,8,17,3,4,1,3
+veiculos-api,br.com.tinnova.veiculosapi.controller,VeiculoController,12,76,0,2,2,13,2,7,2,6
+veiculos-api,br.com.tinnova.veiculosapi.controller,AuthController,0,12,0,0,0,2,0,2,0,2
+veiculos-api,br.com.tinnova.veiculosapi.mapper,VeiculoMapperImpl,28,79,4,2,10,21,4,3,1,3
+veiculos-api,br.com.tinnova.veiculosapi.security,JwtService,4,93,2,2,2,27,2,6,0,6
+veiculos-api,br.com.tinnova.veiculosapi.security,UserDetailsServiceImpl,6,15,0,0,0,3,1,2,1,2
+veiculos-api,br.com.tinnova.veiculosapi.security,JwtAuthFilter,0,72,4,6,0,16,4,3,0,2

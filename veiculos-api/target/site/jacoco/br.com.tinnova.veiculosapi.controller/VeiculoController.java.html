@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VeiculoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">veiculos-api</a> &gt; <a href="index.source.html" class="el_package">br.com.tinnova.veiculosapi.controller</a> &gt; <span class="el_source">VeiculoController.java</span></div><h1>VeiculoController.java</h1><pre class="source lang-java linenums">package br.com.tinnova.veiculosapi.controller;
+
+import br.com.tinnova.veiculosapi.dto.request.VeiculoPatchRequest;
+import br.com.tinnova.veiculosapi.dto.request.VeiculoRequest;
+import br.com.tinnova.veiculosapi.dto.request.VeiculoFiltro;
+import br.com.tinnova.veiculosapi.dto.response.RelatorioMarcaResponse;
+import br.com.tinnova.veiculosapi.dto.response.VeiculoResponse;
+import br.com.tinnova.veiculosapi.service.VeiculoService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.UriComponentsBuilder;
+
+import javax.validation.Valid;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping(&quot;/veiculos&quot;)
+@Tag(name = &quot;Veículos&quot;)
+@SecurityRequirement(name = &quot;bearerAuth&quot;)
+<span class="fc" id="L40">@RequiredArgsConstructor</span>
+public class VeiculoController {
+
+    private final VeiculoService veiculoService;
+
+    @GetMapping
+    @Operation(summary = &quot;Listar veículos com filtros opcionais&quot;)
+    public ResponseEntity&lt;Page&lt;VeiculoResponse&gt;&gt; getVeiculos(
+            @RequestParam(required = false) String marca,
+            @RequestParam(required = false) Integer ano,
+            @RequestParam(required = false) String cor,
+            @RequestParam(required = false) BigDecimal minPreco,
+            @RequestParam(required = false) BigDecimal maxPreco,
+            @PageableDefault(size = 20, sort = &quot;marca&quot;) Pageable pageable) {
+
+        Page&lt;VeiculoResponse&gt; page;
+<span class="fc" id="L56">        VeiculoFiltro filtro = new VeiculoFiltro(marca, ano, cor, minPreco, maxPreco);</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        if (filtro.isEmpty()) {</span>
+<span class="fc" id="L58">            page = veiculoService.findAll(pageable);</span>
+        } else {
+<span class="fc" id="L60">            page = veiculoService.findByFilters(filtro, pageable);</span>
+        }
+<span class="fc" id="L62">        return ResponseEntity.ok(page);</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    @Operation(summary = &quot;Buscar veículo por ID&quot;)
+    public ResponseEntity&lt;VeiculoResponse&gt; getVeiculoById(@PathVariable UUID id) {
+<span class="fc" id="L68">        return ResponseEntity.ok(veiculoService.findById(id));</span>
+    }
+
+    @PostMapping
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    @Operation(summary = &quot;Cadastrar novo veículo&quot;)
+    public ResponseEntity&lt;VeiculoResponse&gt; createVeiculo(
+            @Valid @RequestBody VeiculoRequest request,
+            UriComponentsBuilder uriBuilder) {
+
+<span class="fc" id="L78">        VeiculoResponse response = veiculoService.create(request);</span>
+<span class="fc" id="L79">        URI uri = uriBuilder.path(&quot;/veiculos/{id}&quot;).buildAndExpand(response.getId()).toUri();</span>
+<span class="fc" id="L80">        return ResponseEntity.created(uri).body(response);</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    @Operation(summary = &quot;Atualizar veículo completamente&quot;)
+    public ResponseEntity&lt;VeiculoResponse&gt; updateVeiculo(
+            @PathVariable UUID id,
+            @Valid @RequestBody VeiculoRequest request) {
+
+<span class="nc" id="L90">        return ResponseEntity.ok(veiculoService.update(id, request));</span>
+    }
+
+    @PatchMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    @Operation(summary = &quot;Atualizar veículo parcialmente&quot;)
+    public ResponseEntity&lt;VeiculoResponse&gt; patchVeiculo(
+            @PathVariable UUID id,
+            @Valid @RequestBody VeiculoPatchRequest request) {
+
+<span class="fc" id="L100">        return ResponseEntity.ok(veiculoService.patch(id, request));</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    @Operation(summary = &quot;Excluir veículo (soft delete)&quot;)
+    public ResponseEntity&lt;Void&gt; deleteVeiculo(@PathVariable UUID id) {
+<span class="fc" id="L107">        veiculoService.delete(id);</span>
+<span class="fc" id="L108">        return ResponseEntity.noContent().build();</span>
+    }
+
+    @GetMapping(&quot;/relatorios/por-marca&quot;)
+    @Operation(summary = &quot;Relatório de veículos agrupados por marca&quot;)
+    public ResponseEntity&lt;List&lt;RelatorioMarcaResponse&gt;&gt; relatorioMarca() {
+<span class="nc" id="L114">        return ResponseEntity.ok(veiculoService.relatorioMarca());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

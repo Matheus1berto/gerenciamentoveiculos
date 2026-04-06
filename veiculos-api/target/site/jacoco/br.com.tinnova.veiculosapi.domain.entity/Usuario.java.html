@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Usuario.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">veiculos-api</a> &gt; <a href="index.source.html" class="el_package">br.com.tinnova.veiculosapi.domain.entity</a> &gt; <span class="el_source">Usuario.java</span></div><h1>Usuario.java</h1><pre class="source lang-java linenums">package br.com.tinnova.veiculosapi.domain.entity;
+
+import br.com.tinnova.veiculosapi.domain.enums.Role;
+import lombok.*;
+import org.hibernate.annotations.GenericGenerator;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import javax.persistence.*;
+import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+@Table(name = &quot;usuarios&quot;)
+@Getter
+<span class="nc" id="L21">@Setter</span>
+<span class="fc" id="L22">@NoArgsConstructor</span>
+<span class="fc" id="L23">@AllArgsConstructor</span>
+<span class="pc bpc" id="L24" title="1 of 2 branches missed.">@Builder</span>
+@EntityListeners(AuditingEntityListener.class)
+public class Usuario implements UserDetails {
+
+    @Id
+    @GeneratedValue(generator = &quot;UUID&quot;)
+    @GenericGenerator(name = &quot;UUID&quot;, strategy = &quot;org.hibernate.id.UUIDGenerator&quot;)
+    @Column(columnDefinition = &quot;uuid&quot;)
+<span class="fc" id="L32">    private UUID id;</span>
+
+    @Column(nullable = false, length = 100)
+<span class="nc" id="L35">    private String nome;</span>
+
+    @Column(nullable = false, unique = true, length = 150)
+<span class="nc" id="L38">    private String email;</span>
+
+    @Column(nullable = false)
+<span class="nc" id="L41">    private String senha;</span>
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+<span class="nc" id="L45">    private Role role;</span>
+
+    @Builder.Default
+    @Column(nullable = false)
+<span class="nc" id="L49">    private boolean ativo = true;</span>
+
+    @CreatedDate
+    @Column(name = &quot;created_at&quot;, nullable = false, updatable = false)
+<span class="nc" id="L53">    private LocalDateTime createdAt;</span>
+
+    @Override
+    public Collection&lt;? extends GrantedAuthority&gt; getAuthorities() {
+<span class="fc" id="L57">        return List.of(new SimpleGrantedAuthority(&quot;ROLE_&quot; + role.name()));</span>
+    }
+
+    @Override
+    public String getPassword() {
+<span class="fc" id="L62">        return senha;</span>
+    }
+
+    @Override
+    public String getUsername() {
+<span class="fc" id="L67">        return email;</span>
+    }
+
+    @Override
+    public boolean isEnabled() {
+<span class="fc" id="L72">        return ativo;</span>
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+<span class="fc" id="L77">        return true;</span>
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+<span class="fc" id="L82">        return true;</span>
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+<span class="fc" id="L87">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

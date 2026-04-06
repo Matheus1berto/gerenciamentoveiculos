@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VeiculoSpecification.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">veiculos-api</a> &gt; <a href="index.source.html" class="el_package">br.com.tinnova.veiculosapi.domain.repository</a> &gt; <span class="el_source">VeiculoSpecification.java</span></div><h1>VeiculoSpecification.java</h1><pre class="source lang-java linenums">package br.com.tinnova.veiculosapi.domain.repository;
+
+import br.com.tinnova.veiculosapi.domain.entity.Veiculo;
+import org.springframework.data.jpa.domain.Specification;
+
+import java.math.BigDecimal;
+
+public final class VeiculoSpecification {
+
+    private VeiculoSpecification() {
+    }
+
+    public static Specification&lt;Veiculo&gt; hasMarca(String marca) {
+<span class="pc bpc" id="L14" title="1 of 4 branches missed.">        if (marca == null || marca.isBlank()) {</span>
+<span class="fc" id="L15">            return null;</span>
+        }
+<span class="fc" id="L17">        return (root, query, cb) -&gt; cb.like(cb.lower(root.get(&quot;marca&quot;)), &quot;%&quot; + marca.toLowerCase() + &quot;%&quot;);</span>
+    }
+
+    public static Specification&lt;Veiculo&gt; hasAno(Integer ano) {
+<span class="fc bfc" id="L21" title="All 2 branches covered.">        if (ano == null) {</span>
+<span class="fc" id="L22">            return null;</span>
+        }
+<span class="fc" id="L24">        return (root, query, cb) -&gt; cb.equal(root.get(&quot;ano&quot;), ano);</span>
+    }
+
+    public static Specification&lt;Veiculo&gt; hasCor(String cor) {
+<span class="pc bpc" id="L28" title="1 of 4 branches missed.">        if (cor == null || cor.isBlank()) {</span>
+<span class="fc" id="L29">            return null;</span>
+        }
+<span class="fc" id="L31">        return (root, query, cb) -&gt; cb.like(cb.lower(root.get(&quot;cor&quot;)), &quot;%&quot; + cor.toLowerCase() + &quot;%&quot;);</span>
+    }
+
+    public static Specification&lt;Veiculo&gt; hasPrecoUsdBetween(BigDecimal minUsd, BigDecimal maxUsd) {
+<span class="fc bfc" id="L35" title="All 4 branches covered.">        if (minUsd == null &amp;&amp; maxUsd == null) {</span>
+<span class="fc" id="L36">            return null;</span>
+        }
+<span class="fc bfc" id="L38" title="All 4 branches covered.">        if (minUsd != null &amp;&amp; maxUsd == null) {</span>
+<span class="fc" id="L39">            return (root, query, cb) -&gt; cb.greaterThanOrEqualTo(root.get(&quot;precoUsd&quot;), minUsd);</span>
+        }
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        if (minUsd == null) {</span>
+<span class="fc" id="L42">            return (root, query, cb) -&gt; cb.lessThanOrEqualTo(root.get(&quot;precoUsd&quot;), maxUsd);</span>
+        }
+<span class="fc" id="L44">        return (root, query, cb) -&gt; cb.between(root.get(&quot;precoUsd&quot;), minUsd, maxUsd);</span>
+    }
+
+    public static Specification&lt;Veiculo&gt; combineFilters(String marca, Integer ano, String cor, BigDecimal minUsd, BigDecimal maxUsd) {
+<span class="fc" id="L48">        return Specification.where(hasMarca(marca))</span>
+<span class="fc" id="L49">                .and(hasAno(ano))</span>
+<span class="fc" id="L50">                .and(hasCor(cor))</span>
+<span class="fc" id="L51">                .and(hasPrecoUsdBetween(minUsd, maxUsd));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

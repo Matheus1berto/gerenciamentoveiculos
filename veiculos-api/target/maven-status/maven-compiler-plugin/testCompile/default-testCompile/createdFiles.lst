@@ -1,0 +1,13 @@
+br\com\tinnova\veiculosapi\service\exchange\FrankfurterProviderTest.class
+br\com\tinnova\veiculosapi\integration\VeiculoFluxoIntegrationTest.class
+br\com\tinnova\veiculosapi\integration\VeiculoFluxoIntegrationTest$2.class
+br\com\tinnova\veiculosapi\config\TestSecurityConfig.class
+br\com\tinnova\veiculosapi\service\exchange\AwesomeApiProviderTest.class
+br\com\tinnova\veiculosapi\service\VeiculoServiceTest.class
+br\com\tinnova\veiculosapi\integration\VeiculoFluxoIntegrationTest$1.class
+br\com\tinnova\veiculosapi\controller\VeiculoControllerTest.class
+br\com\tinnova\veiculosapi\repository\VeiculoRepositoryPostgresTest.class
+br\com\tinnova\veiculosapi\service\CotacaoServiceTest.class
+br\com\tinnova\veiculosapi\controller\AuthControllerTest.class
+br\com\tinnova\veiculosapi\repository\VeiculoRepositoryTest.class
+br\com\tinnova\veiculosapi\repository\VeiculoSpecificationTest.class

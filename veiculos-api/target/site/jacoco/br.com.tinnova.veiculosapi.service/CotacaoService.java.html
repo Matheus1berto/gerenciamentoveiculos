@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CotacaoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">veiculos-api</a> &gt; <a href="index.source.html" class="el_package">br.com.tinnova.veiculosapi.service</a> &gt; <span class="el_source">CotacaoService.java</span></div><h1>CotacaoService.java</h1><pre class="source lang-java linenums">package br.com.tinnova.veiculosapi.service;
+
+import br.com.tinnova.veiculosapi.exception.CotacaoIndisponivelException;
+import br.com.tinnova.veiculosapi.service.exchange.ExchangeRateProvider;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.ValueOperations;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Duration;
+import java.util.List;
+
+@Service
+<span class="fc" id="L17">@RequiredArgsConstructor</span>
+<span class="fc" id="L18">@Slf4j</span>
+public class CotacaoService {
+
+    private final RedisTemplate&lt;String, String&gt; redisTemplate;
+    private final List&lt;ExchangeRateProvider&gt; providers;
+
+    private static final String REDIS_KEY = &quot;usd_brl_rate&quot;;
+<span class="fc" id="L25">    private static final Duration CACHE_TTL = Duration.ofHours(1);</span>
+
+    public BigDecimal getUsdToBrlRate() {
+<span class="fc" id="L28">        ValueOperations&lt;String, String&gt; ops = redisTemplate.opsForValue();</span>
+<span class="fc" id="L29">        String cached = ops.get(REDIS_KEY);</span>
+
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        if (cached != null) {</span>
+<span class="fc" id="L32">            log.debug(&quot;Cotação obtida do cache: {}&quot;, cached);</span>
+<span class="fc" id="L33">            return new BigDecimal(cached);</span>
+        }
+
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        for (int i = 0; i &lt; providers.size(); i++) {</span>
+<span class="fc" id="L37">            ExchangeRateProvider provider = providers.get(i);</span>
+            try {
+<span class="fc" id="L39">                BigDecimal rate = provider.getUsdToBrlRate();</span>
+<span class="fc" id="L40">                ops.set(REDIS_KEY, rate.toString(), CACHE_TTL);</span>
+<span class="fc" id="L41">                return rate;</span>
+<span class="fc" id="L42">            } catch (CotacaoIndisponivelException e) {</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">                if (i &lt; providers.size() - 1) {</span>
+<span class="fc" id="L44">                    log.warn(&quot;{} falhou, tentando próximo provider...&quot;, provider.getProviderName());</span>
+                } else {
+<span class="fc" id="L46">                    log.error(&quot;Todos os provedores de cotação falharam&quot;);</span>
+                }
+            }
+        }
+
+<span class="fc" id="L51">        throw new CotacaoIndisponivelException(&quot;Todos os provedores de cotação estão indisponíveis&quot;);</span>
+    }
+
+    public BigDecimal convertBrlToUsd(BigDecimal priceBrl) {
+<span class="fc" id="L55">        return priceBrl.divide(getUsdToBrlRate(), 4, RoundingMode.HALF_UP);</span>
+    }
+
+    public BigDecimal convertUsdToBrl(BigDecimal priceUsd) {
+<span class="fc" id="L59">        return priceUsd.multiply(getUsdToBrlRate()).setScale(2, RoundingMode.HALF_UP);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

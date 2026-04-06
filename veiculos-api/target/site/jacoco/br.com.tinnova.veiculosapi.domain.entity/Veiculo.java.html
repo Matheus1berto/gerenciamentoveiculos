@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Veiculo.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">veiculos-api</a> &gt; <a href="index.source.html" class="el_package">br.com.tinnova.veiculosapi.domain.entity</a> &gt; <span class="el_source">Veiculo.java</span></div><h1>Veiculo.java</h1><pre class="source lang-java linenums">package br.com.tinnova.veiculosapi.domain.entity;
+
+import lombok.*;
+import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.Where;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import javax.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = &quot;veiculos&quot;)
+@Where(clause = &quot;ativo = true&quot;)
+@Getter
+<span class="fc" id="L19">@Setter</span>
+<span class="fc" id="L20">@NoArgsConstructor</span>
+<span class="fc" id="L21">@AllArgsConstructor</span>
+<span class="pc bfc" id="L22" title="All 2 branches covered.">@Builder</span>
+@EntityListeners(AuditingEntityListener.class)
+public class Veiculo {
+
+    @Id
+    @GeneratedValue(generator = &quot;UUID&quot;)
+    @GenericGenerator(name = &quot;UUID&quot;, strategy = &quot;org.hibernate.id.UUIDGenerator&quot;)
+    @Column(columnDefinition = &quot;uuid&quot;)
+<span class="fc" id="L30">    private UUID id;</span>
+
+    @Column(nullable = false, length = 100)
+<span class="fc" id="L33">    private String marca;</span>
+
+    @Column(nullable = false, length = 150)
+<span class="fc" id="L36">    private String modelo;</span>
+
+    @Column(nullable = false)
+<span class="fc" id="L39">    private Integer ano;</span>
+
+    @Column(nullable = false, length = 50)
+<span class="fc" id="L42">    private String cor;</span>
+
+    @Column(nullable = false, unique = true, length = 10)
+<span class="fc" id="L45">    private String placa;</span>
+
+    @Column(name = &quot;preco_usd&quot;, nullable = false, precision = 15, scale = 4)
+<span class="fc" id="L48">    private BigDecimal precoUsd;</span>
+
+    @Builder.Default
+    @Column(nullable = false)
+<span class="fc" id="L52">    private boolean ativo = true;</span>
+
+    @CreatedDate
+    @Column(name = &quot;created_at&quot;, nullable = false, updatable = false)
+<span class="fc" id="L56">    private LocalDateTime createdAt;</span>
+
+    @LastModifiedDate
+    @Column(name = &quot;updated_at&quot;, nullable = false)
+<span class="fc" id="L60">    private LocalDateTime updatedAt;</span>
+
+    public void softDelete() {
+<span class="fc" id="L63">        this.ativo = false;</span>
+<span class="fc" id="L64">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

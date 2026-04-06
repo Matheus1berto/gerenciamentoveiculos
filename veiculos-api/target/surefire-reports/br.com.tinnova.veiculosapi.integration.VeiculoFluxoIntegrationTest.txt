@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: br.com.tinnova.veiculosapi.integration.VeiculoFluxoIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.393 s - in br.com.tinnova.veiculosapi.integration.VeiculoFluxoIntegrationTest
